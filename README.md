@@ -47,6 +47,13 @@ playback and MP4 renderer are all implemented with Flutter and FFmpeg.
 Please review every video for accuracy before publishing. The Qur'an and its
 translations are sacred content.
 
+## Download
+
+Prebuilt arm64 APKs are published on the
+[Releases](https://github.com/caaqilyare/quranstudio/releases) page.
+Every push to `main` also builds fresh APKs in GitHub Actions, and the
+**Build Android APK** workflow uploads them as artifacts.
+
 ## Building
 
 Requirements: Flutter 3.38+ (Dart 3.10+), Android SDK 24+, Java 17.
