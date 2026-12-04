@@ -1,0 +1,47 @@
+name: quranstudio
+description: "Quran Video Studio — create beautiful Quran recitation videos."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.6.0
+  just_audio: ^0.10.6
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  gal: ^2.3.3
+  image_picker: ^1.2.3
+  flutter_svg: ^2.2.4
+  ffmpeg_kit_flutter_new_min_gpl: 2.6.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/svg/bismillah.svg
+
+  fonts:
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/Lato-Regular.ttf
+        - asset: assets/fonts/Lato-Bold.ttf
+          weight: 700
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
+    - family: IndoPak
+      fonts:
+        - asset: assets/fonts/IndoPakNastaleeq.ttf
+    - family: SurahNames
+      fonts:
+        - asset: assets/fonts/SurahNames.ttf
