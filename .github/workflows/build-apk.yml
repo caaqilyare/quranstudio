@@ -54,4 +54,7 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
             --title "Quran Studio ${GITHUB_REF_NAME}" \
-            --generate-notes
+            --generate-notes \
+          || gh release upload "${GITHUB_REF_NAME}" \
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk \
+            --clobber

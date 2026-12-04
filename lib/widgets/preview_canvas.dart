@@ -645,6 +645,9 @@ class PreviewCanvas extends StatelessWidget {
             )
             .name;
     final translation = translationById(config.translationId);
+    final translationLabel = translation.providerLabel == 'QuranEnc'
+        ? 'Translation · ${translation.name} · QuranEnc'
+        : 'Translation · ${translation.name}';
     final remaining = (duration - elapsed).clamp(0, duration);
     final showTranslationInside =
         config.playerShowTranslation && config.playerTranslationInside;
@@ -887,23 +890,6 @@ class PreviewCanvas extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 4 * v),
-          Center(
-            child: Text(
-              translation.providerLabel == 'QuranEnc'
-                  ? 'Translation · ${translation.name} · QuranEnc'
-                  : 'Translation · ${translation.name}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textScaler: TextScaler.noScaling,
-              style: TextStyle(
-                fontFamily: 'Lato',
-                fontSize: 8 * scale,
-                color: palette.muted.withValues(alpha: 0.8),
-                letterSpacing: 0.3,
-              ),
-            ),
-          ),
           if (config.playerShowBrand) ...[
             SizedBox(height: 10 * v),
             Container(
@@ -969,6 +955,30 @@ class PreviewCanvas extends StatelessWidget {
                     offset: Offset(0, 3 * scale),
                   ),
                 ],
+              ),
+            ),
+          ],
+          if (config.playerShowTranslation) ...[
+            SizedBox(height: 8 * v),
+            Center(
+              child: Text(
+                translationLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textScaler: TextScaler.noScaling,
+                style: TextStyle(
+                  fontFamily: 'Lato',
+                  fontSize: 9 * scale,
+                  fontWeight: FontWeight.w700,
+                  color: config.translationColor.withValues(alpha: 0.72),
+                  letterSpacing: 0.6,
+                  shadows: [
+                    Shadow(
+                      color: Colors.black.withValues(alpha: 0.6),
+                      blurRadius: 8 * scale,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
