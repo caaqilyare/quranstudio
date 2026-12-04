@@ -995,7 +995,8 @@ class PreviewCanvas extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final slot = constraints.maxWidth / bars;
-          final barWidth = (slot * 0.55).clamp(1.0, 6.0 * v);
+          final maxBarWidth = math.max(1.0, 6.0 * v);
+          final barWidth = (slot * 0.55).clamp(1.0, maxBarWidth);
           return Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
